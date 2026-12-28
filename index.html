@@ -871,8 +871,11 @@
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         //  INIT
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        createStars();
-        createConfetti();
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReducedMotion) {
+            createStars();
+            createConfetti();
+        }
 
         // Run immediately, then every second
         updateTimers();
